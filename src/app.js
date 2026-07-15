@@ -30,11 +30,8 @@ const corsOptions = {
   optionsSuccessStatus: 200 // Memastikan respon legacy browser (IE11) aman
 };
 
-// Pasang middleware CORS untuk semua rute
+// Pasang middleware CORS untuk semua rute (Otomatis menangani PREFLIGHT / OPTIONS request secara global)
 app.use(cors(corsOptions));
-
-// JAWABAN UNTUK PREFLIGHT REQUEST: Otomatis setujui request OPTIONS sebelum masuk ke router
-app.options('*', cors(corsOptions));
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
